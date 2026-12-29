@@ -12,7 +12,7 @@ Publish All endpoints runs against the default language, to publish alternative 
 
 Note these endpoints queue individual publishing requests which process at 1,800 a minute.
 
-The response lists the ZUID of every item that was queued in `itemsQueued`. Content that can't be read is left out, so compare the list with your content to check that nothing is missing.
+The response lists the ZUID of every item that was queued in `itemsQueued`. `publishAllContent` skips any model it can't read and still returns a 200, so compare the list with your content to check that nothing is missing.
 
 {% hint style="warning" %}
 These endpoints need a user's session token, or an [access token](../quick-start-guide/instance-settings.md#access-tokens) for the instance that is allowed to publish.
@@ -28,7 +28,7 @@ Publishes the latest version of every content item in every content model on an 
 {% endswagger-description %}
 
 {% swagger-parameter in="header" name="Authorization" type="string" required="true" %}
-bearer XXXXXXXXXXXXX ... is your APP_SID cookie or authorization token found in the code tab)
+bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access token for the instance
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
@@ -70,7 +70,7 @@ Publishes the latest version of every content item in one content model. Without
 {% endswagger-description %}
 
 {% swagger-parameter in="header" name="Authorization" type="string" required="true" %}
-bearer XXXXXXXXXXXXX ... is your APP_SID cookie or authorization token found in the code tab)
+bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access token for the instance
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="modelZUID" type="string" required="true" %}
