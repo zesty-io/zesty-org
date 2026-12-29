@@ -10,7 +10,7 @@ To publish all the latest versions of content items on a content instance make a
 
 Publish All endpoints runs against the default language, to publish alternative languages you must send the `lang` option with the language code you wish to publish.&#x20;
 
-Note these endpoints queue individual publishing requests which process at 1,800 a minute.
+Note these endpoints queue individual publishing requests which process at 1,200 a minute.
 
 The response lists the ZUID of every item that was queued in `itemsQueued`. `publishAllContent` skips any model it can't read and still returns a 200, so compare the list with your content to check that nothing is missing.
 
@@ -49,7 +49,7 @@ The language code variant, example: es-MX. Defaults to en-US
         "7-a1b2c4-h7j8k9",
         "7-a1b2c5-l1m2n3"
     ],
-    "estimatedTotalQueueTimeInSeconds": 0.1,
+    "estimatedTotalQueueTimeInSeconds": 0.15,
     "instanceZUID": "8-f48cf3a682-7dthvk",
     "contentLanguage": "en-US",
     "modelZUID": null,
@@ -95,7 +95,7 @@ The language code variant, example: es-MX. Default to en-US
         "7-a1b2c4-h7j8k9",
         "7-a1b2c5-l1m2n3"
     ],
-    "estimatedTotalQueueTimeInSeconds": 0.1,
+    "estimatedTotalQueueTimeInSeconds": 0.15,
     "instanceZUID": "8-f48cf3a682-7dthvk",
     "contentLanguage": "en-US",
     "modelZUID": "6-852420-2mhz4v",
