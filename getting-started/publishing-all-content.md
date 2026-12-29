@@ -15,7 +15,7 @@ Note these endpoints queue individual publishing requests which process at 1,800
 The response lists the ZUID of every item that was queued in `itemsQueued`. Content that can't be read is left out, so compare the list with your content to check that nothing is missing.
 
 {% hint style="warning" %}
-These endpoints must be made with an authentication token made from a user login. Developer tokens will not work.
+These endpoints need a user's session token, or an [access token](../quick-start-guide/instance-settings.md#access-tokens) for the instance that is allowed to publish.
 {% endhint %}
 
 #### Publish All Content
