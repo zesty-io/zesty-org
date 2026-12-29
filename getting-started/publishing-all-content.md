@@ -12,6 +12,8 @@ Publish All endpoints runs against the default language, to publish alternative 
 
 Note these endpoints queue individual publishing requests which process at 1,800 a minute.
 
+The response lists the ZUID of every item that was queued in `itemsQueued`. Content that can't be read is left out, so compare the list with your content to check that nothing is missing.
+
 {% hint style="warning" %}
 These endpoints must be made with an authentication token made from a user login. Developer tokens will not work.
 {% endhint %}
@@ -41,12 +43,17 @@ The language code variant, example: es-MX. Defaults to en-US
 {% code lineNumbers="true" %}
 ```json
 {
-    "totalQueued": 1,
-    "estimatedTotalQueueTimeInSeconds": 0.0005555555555555556,
+    "totalQueued": 3,
+    "itemsQueued": [
+        "7-a1b2c3-d4f5g6",
+        "7-a1b2c4-h7j8k9",
+        "7-a1b2c5-l1m2n3"
+    ],
+    "estimatedTotalQueueTimeInSeconds": 0.1,
     "instanceZUID": "8-f48cf3a682-7dthvk",
     "contentLanguage": "en-US",
-    "modelZUID": "6-852420-2mhz4v",
-    "message": "1 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes."
+    "modelZUID": null,
+    "message": "3 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
@@ -59,7 +66,7 @@ Will iterate through each item in a specific single content model and queue them
 
 {% swagger baseUrl="https://us-central1-zesty-prod.cloudfunctions.net/publishAllModelContent" path="" method="get" summary="Publish All Model Content" %}
 {% swagger-description %}
-Publishes the latest version of every content item in every content model on an instance. 
+Publishes the latest version of every content item in one content model. Without `modelZUID`, it returns a 400 and publishes nothing.
 {% endswagger-description %}
 
 {% swagger-parameter in="header" name="Authorization" type="string" required="true" %}
@@ -67,7 +74,7 @@ bearer XXXXXXXXXXXXX ... is your APP_SID cookie or authorization token found in 
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="modelZUID" type="string" required="true" %}
-6-d0497c-h9jhcq ... The model zuid of all the content you want to pulish
+6-d0497c-h9jhcq ... The model zuid of all the content you want to publish
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
@@ -82,12 +89,17 @@ The language code variant, example: es-MX. Default to en-US
 {% code lineNumbers="true" %}
 ```json
 {
-    "totalQueued": 1,
-    "estimatedTotalQueueTimeInSeconds": 0.0005555555555555556,
+    "totalQueued": 3,
+    "itemsQueued": [
+        "7-a1b2c3-d4f5g6",
+        "7-a1b2c4-h7j8k9",
+        "7-a1b2c5-l1m2n3"
+    ],
+    "estimatedTotalQueueTimeInSeconds": 0.1,
     "instanceZUID": "8-f48cf3a682-7dthvk",
     "contentLanguage": "en-US",
     "modelZUID": "6-852420-2mhz4v",
-    "message": "1 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes."
+    "message": "3 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
