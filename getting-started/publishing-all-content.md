@@ -34,7 +34,7 @@ bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access to
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
-8-xyz-xyz ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
+8-00000-000000 ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="lang" %}
@@ -47,15 +47,15 @@ The language code variant, example: es-MX. Defaults to en-US
 {
     "totalQueued": 3,
     "itemsQueued": [
-        "7-a1b2c3-d4f5g6",
-        "7-a1b2c4-h7j8k9",
-        "7-a1b2c5-l1m2n3"
+        "7-00000-000000",
+        "7-00000-000000",
+        "7-00000-000000"
     ],
     "estimatedTotalQueueTimeInSeconds": 0.15,
-    "instanceZUID": "8-f48cf3a682-7dthvk",
+    "instanceZUID": "8-00000-000000",
     "contentLanguage": "en-US",
     "modelZUID": null,
-    "message": "3 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
+    "message": "3 items queued to publish for instance 8-00000-000000. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
@@ -76,11 +76,11 @@ bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access to
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="modelZUID" type="string" required="true" %}
-6-d0497c-h9jhcq ... The model zuid of all the content you want to publish
+6-00000-000000 ... The model zuid of all the content you want to publish
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
-8-xyz-xyz ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
+8-00000-000000 ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="lang" %}
@@ -93,15 +93,15 @@ The language code variant, example: es-MX. Default to en-US
 {
     "totalQueued": 3,
     "itemsQueued": [
-        "7-a1b2c3-d4f5g6",
-        "7-a1b2c4-h7j8k9",
-        "7-a1b2c5-l1m2n3"
+        "7-00000-000000",
+        "7-00000-000000",
+        "7-00000-000000"
     ],
     "estimatedTotalQueueTimeInSeconds": 0.15,
-    "instanceZUID": "8-f48cf3a682-7dthvk",
+    "instanceZUID": "8-00000-000000",
     "contentLanguage": "en-US",
-    "modelZUID": "6-852420-2mhz4v",
-    "message": "3 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
+    "modelZUID": "6-00000-000000",
+    "message": "3 items queued to publish for instance 8-00000-000000. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
