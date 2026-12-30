@@ -16,6 +16,8 @@ The response lists the ZUID of every item that was queued in `itemsQueued`. `pub
 
 {% hint style="warning" %}
 These endpoints need a user's session token, or an [access token](../quick-start-guide/instance-settings.md#access-tokens) for the instance that is allowed to publish.
+
+For a launch, use an access token. A session token expires after 20 minutes without use, which can happen while your items wait in the queue.
 {% endhint %}
 
 #### Publish All Content
