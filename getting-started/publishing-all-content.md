@@ -10,10 +10,14 @@ To publish all the latest versions of content items on a content instance make a
 
 Publish All endpoints runs against the default language, to publish alternative languages you must send the `lang` option with the language code you wish to publish.&#x20;
 
-Note these endpoints queue individual publishing requests which process at 1,800 a minute.
+Note these endpoints queue individual publishing requests which process at 1,200 a minute.
+
+The response lists the ZUID of every item that was queued in `itemsQueued`. `publishAllContent` skips any model it can't read and still returns a 200, so compare the list with your content to check that nothing is missing.
 
 {% hint style="warning" %}
-These endpoints must be made with an authentication token made from a user login. Developer tokens will not work.
+These endpoints need a user's session token, or an [access token](../quick-start-guide/instance-settings.md#access-tokens) for the instance that is allowed to publish.
+
+For a launch, use an access token. A session token expires after 20 minutes without use, which can happen while your items wait in the queue.
 {% endhint %}
 
 #### Publish All Content
@@ -26,11 +30,11 @@ Publishes the latest version of every content item in every content model on an 
 {% endswagger-description %}
 
 {% swagger-parameter in="header" name="Authorization" type="string" required="true" %}
-bearer XXXXXXXXXXXXX ... is your APP_SID cookie or authorization token found in the code tab)
+bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access token for the instance
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
-8-xyz-xyz ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
+8-00000-000000 ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="lang" %}
@@ -41,12 +45,17 @@ The language code variant, example: es-MX. Defaults to en-US
 {% code lineNumbers="true" %}
 ```json
 {
-    "totalQueued": 1,
-    "estimatedTotalQueueTimeInSeconds": 0.0005555555555555556,
-    "instanceZUID": "8-f48cf3a682-7dthvk",
+    "totalQueued": 3,
+    "itemsQueued": [
+        "7-00000-000000",
+        "7-00000-000000",
+        "7-00000-000000"
+    ],
+    "estimatedTotalQueueTimeInSeconds": 0.15,
+    "instanceZUID": "8-00000-000000",
     "contentLanguage": "en-US",
-    "modelZUID": "6-852420-2mhz4v",
-    "message": "1 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes."
+    "modelZUID": null,
+    "message": "3 items queued to publish for instance 8-00000-000000. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
@@ -59,19 +68,19 @@ Will iterate through each item in a specific single content model and queue them
 
 {% swagger baseUrl="https://us-central1-zesty-prod.cloudfunctions.net/publishAllModelContent" path="" method="get" summary="Publish All Model Content" %}
 {% swagger-description %}
-Publishes the latest version of every content item in every content model on an instance. 
+Publishes the latest version of every content item in one content model. Without `modelZUID`, it returns a 400 and publishes nothing.
 {% endswagger-description %}
 
 {% swagger-parameter in="header" name="Authorization" type="string" required="true" %}
-bearer XXXXXXXXXXXXX ... is your APP_SID cookie or authorization token found in the code tab)
+bearer XXXXXXXXXXXXX ... your session token (the APP_SID cookie) or an access token for the instance
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="modelZUID" type="string" required="true" %}
-6-d0497c-h9jhcq ... The model zuid of all the content you want to pulish
+6-00000-000000 ... The model zuid of all the content you want to publish
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="instanceZUID" type="string" required="true" %}
-8-xyz-xyz ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
+8-00000-000000 ... This Zesty Unique Identifier can be found in accounts.zesty.io by clicking into your instance's setting
 {% endswagger-parameter %}
 
 {% swagger-parameter in="query" name="lang" %}
@@ -82,12 +91,17 @@ The language code variant, example: es-MX. Default to en-US
 {% code lineNumbers="true" %}
 ```json
 {
-    "totalQueued": 1,
-    "estimatedTotalQueueTimeInSeconds": 0.0005555555555555556,
-    "instanceZUID": "8-f48cf3a682-7dthvk",
+    "totalQueued": 3,
+    "itemsQueued": [
+        "7-00000-000000",
+        "7-00000-000000",
+        "7-00000-000000"
+    ],
+    "estimatedTotalQueueTimeInSeconds": 0.15,
+    "instanceZUID": "8-00000-000000",
     "contentLanguage": "en-US",
-    "modelZUID": "6-852420-2mhz4v",
-    "message": "1 items queued to publish for instance 8-f48cf3a682-7dthvk. Each item will publish in a queue over the next ~0.00 minutes."
+    "modelZUID": "6-00000-000000",
+    "message": "3 items queued to publish for instance 8-00000-000000. Each item will publish in a queue over the next ~0.00 minutes. If there are many items queued before this request, it may take longer."
 }
 ```
 {% endcode %}
